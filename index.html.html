@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21183d">
+<title>Semangat Arisma Pita! 💛</title>
+<style>
+:root{--bg:#21183d;--panel:#ffffff13;--line:#ffffff2b;--gold:#ffd76b;--pink:#ff9fc8;--text:#fff;--muted:#d7cfea}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:20px 16px 40px;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 12% 8%,#704a9c 0,transparent 34%),radial-gradient(circle at 95% 55%,#663b78 0,transparent 30%),linear-gradient(145deg,#171329,#30204c 65%,#171329)}
+main{max-width:520px;margin:auto}.hero{text-align:center;padding:16px 4px 20px}.pill{display:inline-block;border:1px solid var(--line);background:#ffffff12;padding:8px 13px;border-radius:99px;font-size:11px;letter-spacing:1.4px}.hero h1{font-size:clamp(38px,11vw,58px);line-height:.98;letter-spacing:-2px;margin:18px 0 10px}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:var(--muted);font-size:14px;line-height:1.6;max-width:390px;margin:auto}.card{background:var(--panel);border:1px solid var(--line);border-radius:25px;padding:20px;margin:13px 0;backdrop-filter:blur(12px);box-shadow:0 16px 38px #0003}.card h2{font-size:17px;margin:0 0 12px}.center{text-align:center}.face{font-size:62px;line-height:1.3}.message{font-weight:800;font-size:20px;line-height:1.35;min-height:55px;margin:10px 0}.muted{font-size:12px;color:var(--muted);line-height:1.5}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 11px;cursor:pointer;transition:transform .12s,filter .12s;width:100%;color:#2c2044;background:var(--gold)}button:active{transform:scale(.96);filter:brightness(.94)}button.alt{background:#ffffff17;border:1px solid var(--line);color:white}button.pink{background:var(--pink);color:#3c1e36}button.small{font-size:12px;padding:10px}.wide{margin-top:10px}.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mood{font-size:25px;padding:12px 4px;background:#ffffff12;border:1px solid var(--line);color:white}.mood.selected{background:#ffd76b30;border-color:var(--gold)}.bar{height:10px;border-radius:20px;background:#ffffff20;overflow:hidden;margin:12px 0 6px}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .25s}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.counter{font-size:38px;font-weight:900;color:var(--gold)}.gift{font-size:56px;cursor:pointer;display:inline-block;user-select:none;transition:transform .2s}.gift:active{transform:rotate(-12deg) scale(1.15)}.hidden{display:none}.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff18;font-size:14px}.check:last-child{border:0}.check input{width:19px;height:19px;accent-color:#ffd76b}.check.done span{text-decoration:line-through;color:#b8adc9}.footer{text-align:center;color:#bdb2d3;font-size:11px;padding:18px 8px}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:#fff;color:#302044;padding:12px 18px;border-radius:99px;font-size:13px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.pop{position:fixed;pointer-events:none;animation:rise 1.1s ease-out forwards;font-size:23px}@keyframes rise{to{transform:translateY(-130px) rotate(30deg);opacity:0}}@media(min-width:480px){body{padding-top:28px}}
+</style>
+</head>
+<body>
+<main>
+ <header class="hero">
+  <div class="pill">📣 PENGUMUMAN KHUSUS UNTUK SATU ORANG</div>
+  <h1>SEMANGAT<br><em>ARISMA PITA!</em> 💛</h1>
+  <p>Ketika orang lain menikmati liburan, Arisma Pita masih menjalankan misi negara. Tenang, ini cuma fase—bukan hukuman seumur hidup. 😭</p>
+ </header>
+
+ <section class="card center">
+  <div class="face" id="face">🫡</div>
+  <div class="message" id="message">Arisma, kamu kuat. Tapi jangan lupa, manusia juga perlu istirahat.</div>
+  <div class="muted" id="caption">Tekan tombol di bawah buat menerima suntikan semangat.</div>
+  <div class="buttons">
+   <button onclick="newMessage()">Semangatin aku ✨</button>
+   <button class="alt" onclick="cheer()">Kirim tepuk tangan 👏</button>
+  </div>
+  <button class="pink wide" onclick="breakMessage()">Mode istirahat 🧃</button>
+ </section>
+
+ <section class="card">
+  <h2>💌 Pesan rahasia buat Arisma</h2>
+  <div class="center">
+   <div class="gift" role="button" tabindex="0" aria-label="Buka hadiah" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' ')openGift()">🎁</div>
+   <p class="muted">Pencet kotak hadiahnya. Jangan malu-malu.</p>
+   <div id="giftText" class="message hidden">Arisma, semoga harimu tetap menyenangkan. Kamu pantas dapat waktu istirahat dan hal-hal baik. 💛</div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>🌈 Lagi merasa gimana, Arisma?</h2>
+  <div class="moods">
+   <button class="mood" onclick="setMood(this,'Semoga beban hari ini terasa lebih ringan. Kamu nggak harus menyelesaikan semuanya sekaligus. 💛')">🥲</button>
+   <button class="mood" onclick="setMood(this,'Wah, energi masih ada! Semoga mood bagusnya awet sampai pulang. ⚡')">😎</button>
+   <button class="mood" onclick="setMood(this,'Kalau capek, istirahat sebentar ya. Nggak perlu memaksakan diri terus. 🫶')">😴</button>
+   <button class="mood" onclick="setMood(this,'Semoga ada kejutan kecil yang bikin kamu senyum hari ini. 🌷')">🥰</button>
+  </div>
+  <p id="moodText" class="muted center">Pilih emoji yang paling menggambarkan perasaanmu.</p>
+ </section>
+
+ <section class="card">
+  <div class="row"><h2>🎮 Klik buat mengusir bosan</h2><div class="counter" id="score">0</div></div>
+  <p class="muted">Tantangan: kumpulkan 10 klik untuk membuka gelar pejuang anti-libur.</p>
+  <div class="bar"><div id="progress"></div></div>
+  <button class="wide" onclick="tapGame()">TAP TAP TAP! 👆</button>
+  <p id="gameText" class="muted center">Ayo, Arisma. Gas tipis-tipis!</p>
+ </section>
+
+ <section class="card">
+  <h2>✅ Misi kecil hari ini</h2>
+  <p class="muted">Centang kalau sudah dilakukan. Misi sederhana juga tetap berarti.</p>
+  <label class="check"><input type="checkbox" onchange="taskUpdate(this)"> <span>Minum air putih 💧</span></label>
+  <label class="check"><input type="checkbox" onchange="taskUpdate(this)"> <span>Makan dengan cukup 🍱</span></label>
+  <label class="check"><input type="checkbox" onchange="taskUpdate(this)"> <span>Ambil jeda sebentar 🌿</span></label>
+  <label class="check"><input type="checkbox" onchange="taskUpdate(this)"> <span>Ingat kalau diri sendiri juga penting 💛</span></label>
+  <p id="taskText" class="muted">0 dari 4 misi selesai.</p>
+ </section>
+
+ <section class="card center">
+  <h2>🏆 Sertifikat tidak resmi</h2>
+  <div style="font-size:42px">👑</div>
+  <div class="message" style="font-size:18px">ARISMA PITA</div>
+  <p class="muted">Dianugerahi gelar:<br><b>PEJUANG NON-LIBUR PALING TABAH 2026</b></p>
+  <button class="alt wide" onclick="sharePage()">Bagikan semangat ini ↗</button>
+ </section>
+ <div class="footer">Dibuat khusus untuk Arisma Pita • Jangan lupa bahagia, ya! 🌻</div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const messages=[
+ ['🫡','Arisma, kamu kuat. Tapi jangan lupa, manusia juga perlu istirahat.','Tetap keren walau kalender kurang berpihak.'],
+ ['😭','Orang lain: “Libur ngapain ya?” Arisma: “Kerja dulu, bestie.”','Plot twist kehidupan memang suka bercanda.'],
+ ['🦆','Bebek aja tetap jalan walau nggak tahu tujuan. Semangat, Arisma!','QUACK QUACK, LANJUTKAN!'],
+ ['🍜','Bertahanlah, Arisma. Ada makanan enak yang menunggumu setelah ini.','Motivasi paling jujur memang urusan perut.'],
+ ['👑','Kamu bukan figuran. Kamu pemeran utama di episode yang lumayan melelahkan.','Jangan lupa istirahat di sela-sela perjuangan.'],
+ ['🌷','Semoga hari ini ada hal kecil yang bikin kamu tersenyum.','Kamu layak mendapat hari yang baik.'],
+ ['🚀','Pelan-pelan juga nggak apa-apa. Yang penting kamu tetap menjaga diri.','Nggak harus sempurna setiap waktu.']
+];
+let msgIndex=0,score=0;
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
+function confetti(){const icons=['✨','⭐','💛','🎉','🌷','🫶'];for(let i=0;i<13;i++){let e=document.createElement('div');e.className='pop';e.textContent=icons[Math.floor(Math.random()*icons.length)];e.style.left=(Math.random()*90+5)+'vw';e.style.top=(Math.random()*70+15)+'vh';document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+function newMessage(){msgIndex=(msgIndex+1)%messages.length;document.getElementById('face').textContent=messages[msgIndex][0];document.getElementById('message').textContent=messages[msgIndex][1];document.getElementById('caption').textContent=messages[msgIndex][2];confetti()}
+function cheer(){confetti();showToast('PROK PROK PROK! Tepuk tangan untuk Arisma! 👏')}
+function breakMessage(){document.getElementById('face').textContent='🧃';document.getElementById('message').textContent='Arisma, ambil jeda sebentar kalau memungkinkan. Minum, tarik napas, dan lemaskan bahu.';document.getElementById('caption').textContent='Istirahat bukan berarti menyerah. Kamu juga perlu dirawat.';showToast('Mode istirahat diaktifkan 🌿')}
+function openGift(){const t=document.getElementById('giftText');t.classList.toggle('hidden');if(!t.classList.contains('hidden')){confetti();showToast('Hadiah terbuka! Khusus buat Arisma 💛')}}
+function setMood(btn,text){document.querySelectorAll('.mood').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');document.getElementById('moodText').textContent=text}
+function tapGame(){score++;document.getElementById('score').textContent=score;document.getElementById('progress').style.width=Math.min(score*10,100)+'%';if(score===10){document.getElementById('gameText').textContent='🎉 GELAR TERBUKA: ARISMA SANG LEGENDA NON-LIBUR!';confetti();showToast('Achievement unlocked! 🏆')}else if(score>10){document.getElementById('gameText').textContent='Kamu sudah melewati 10 klik. Ini namanya dedikasi 😭'}else{document.getElementById('gameText').textContent=''+(10-score)+' klik lagi untuk membuka gelar!'}}
+function taskUpdate(input){input.parentElement.classList.toggle('done',input.checked);let n=document.querySelectorAll('.check input:checked').length;document.getElementById('taskText').textContent=n+' dari 4 misi selesai.';if(n===4){showToast('Semua misi selesai. Proud of you, Arisma! 🌟');confetti()}}
+async function sharePage(){const data={title:'Semangat Arisma Pita!',text:'Ada website penyemangat khusus buat kamu, Arisma! 💛',url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(location.href);showToast('Link disalin! Bagikan ke Arisma 💛')}catch(e){showToast('Salin alamat halaman dari browser ya.')}}else{showToast('Salin alamat halaman dari browser ya.')}}
+</script>
+</body>
+</html>
